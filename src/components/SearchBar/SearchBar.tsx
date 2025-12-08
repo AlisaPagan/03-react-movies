@@ -1,6 +1,22 @@
 import css from "./SearchBar.module.css";
+import toast from "react-hot-toast";
 
-function SearchBar() {
+interface SearchBarProps {
+  onSubmit: (query: string) => void;
+}
+
+function SearchBar({ onSubmit }: SearchBarProps) {
+  const handleSubmit = (FormData: FormData) => {
+    const query = FormData.get("query") as string;
+
+    if (!query || !query.trim()) {
+      toast.error("Please enter your search query.");
+      return;
+    }
+
+    onSubmit(query.trim());
+  };
+
   return (
     <>
       <header className={css.header}>
@@ -13,7 +29,7 @@ function SearchBar() {
           >
             Powered by TMDB
           </a>
-          <form className={css.form}>
+          <form className={css.form} action={handleSubmit}>
             <input
               className={css.input}
               type="text"
