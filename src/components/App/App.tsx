@@ -2,13 +2,13 @@ import { useEffect, useState } from "react";
 import css from "./App.module.css";
 import toast, { Toaster } from "react-hot-toast";
 
-import SearchBar from "./components/SearchBar/SearchBar";
-import MovieGrid from "./components/MovieGrid/MovieGrid";
-import fetchMovies from "./services/movieService";
-import type { Movie } from "./types/movie";
-import Loader from "./components/Loader/Loader";
-import ErrorMessage from "./components/ErrorMessage/ErrorMessage";
-import MovieModal from "./components/MovieModal/MovieModal";
+import SearchBar from "../SearchBar/SearchBar";
+import MovieGrid from "../MovieGrid/MovieGrid";
+import fetchMovies from "../../services/movieService";
+import type { Movie } from "../../types/movie";
+import Loader from "../Loader/Loader";
+import ErrorMessage from "../ErrorMessage/ErrorMessage";
+import MovieModal from "../MovieModal/MovieModal";
 
 function App() {
   const [query, setQuery] = useState("");
